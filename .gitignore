@@ -1,0 +1,48 @@
+# ------------------------------------------------------------------
+#  O REGISTRO NUNCA ENTRA AQUI.
+#  Ele guarda caminho com o nome do usuario, nome de projeto e de
+#  cliente. Este bloqueio existe DESDE O PRIMEIRO COMMIT, antes de o
+#  arquivo existir — repositorio publico nao perdoa esquecimento.
+# ------------------------------------------------------------------
+.maestro-open/
+registro.json
+registro-*.json
+*.registro.json
+
+# Segredo, em qualquer forma
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credenciais*
+secrets*
+
+# Saida dos adaptadores na maquina de quem usa
+/CLAUDE.md.gerado
+/AGENTS.md.gerado
+/GEMINI.md.gerado
+/.cursor/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mutmut-cache
+.coverage
+coverage.xml
+htmlcov/
+
+# Editor e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
