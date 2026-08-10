@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banner.webp" alt="Maestro Open — lê o que você já tem e se molda a isso" width="820">
+
 # Maestro Open
 
 **Lê o que você já tem de IA e se molda a isso.**
