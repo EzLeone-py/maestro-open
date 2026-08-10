@@ -88,6 +88,7 @@ Depois:
 maestro censo     # descobre o que você tem
 maestro adapt     # ensina isso à sua IA
 maestro rotas     # abre o mapa para você ajustar
+maestro doutor    # diagnóstico do ambiente, pronto para colar numa issue
 ```
 
 ## O que ele não faz
