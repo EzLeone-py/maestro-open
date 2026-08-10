@@ -89,6 +89,7 @@ Después:
 maestro censo     # descubre lo que tienes
 maestro adapt     # se lo enseña a tu IA
 maestro rotas     # abre el mapa para que lo ajustes
+maestro doutor    # diagnóstico del entorno, listo para pegar en una issue
 ```
 
 > Los comandos están en portugués porque es el primer idioma del proyecto. Hay alias en

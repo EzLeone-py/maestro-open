@@ -88,6 +88,7 @@ Then:
 maestro censo     # discovers what you have
 maestro adapt     # teaches it to your AI
 maestro rotas     # opens the map for you to adjust
+maestro doutor    # environment report, safe to paste into an issue
 ```
 
 > Commands are in Portuguese because that's the project's first language. English aliases
