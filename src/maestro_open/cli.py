@@ -1,19 +1,21 @@
 """O comando `maestro`.
 
     maestro censo      le o que voce tem e grava o registro
+    maestro adapt      escreve o que a sua IA precisa saber
     maestro rotas      semeia e mostra o mapa pedido -> skill
     maestro rotar      testa um pedido contra o mapa
     maestro redigir    tira dado pessoal de um texto ou do registro
-    maestro versao
+    maestro --versao
 
 Sem argumento, explica o que fazer. Nada aqui manda dado pela rede.
 """
 
 import argparse
 import json
+import os
 import sys
 
-from . import censo, registro, rotas
+from . import adaptadores, censo, registro, rotas
 from . import redigir as _redigir
 
 VERSAO = "0.1.0"
@@ -51,6 +53,51 @@ def cmd_censo(args):
         print("  - voce ainda nao instalou skill nenhuma (normal no comeco)")
         print("  - sua IA guarda a configuracao em outro lugar")
         print("  Conte o seu caso em: github.com/EzLeone-py/maestro-open/issues")
+    return 0
+
+
+def cmd_adapt(args):
+    reg = registro.ler()
+    if reg is None:
+        print("Ainda nao ha registro. Rode primeiro:  maestro censo")
+        return 1
+    mapa = rotas.ler() or rotas.semear(reg)
+
+    casa = os.path.expanduser("~")
+    projeto = os.getcwd()
+
+    if args.ia:
+        alvos = []
+        for nome in args.ia:
+            a = adaptadores.por_nome(nome)
+            if a is None:
+                conhecidas = ", ".join(x.nome for x in adaptadores.TODOS)
+                print(f"Nao conheco a IA '{nome}'. Conheco: {conhecidas}")
+                return 1
+            alvos.append(a)
+    elif args.todas:
+        alvos = adaptadores.detectados(casa, projeto)
+        if not alvos:
+            print("Nao achei nenhuma das IAs que eu sei configurar nesta maquina.")
+            print("  Conheco: " + ", ".join(a.nome for a in adaptadores.TODOS))
+            print("  Para escrever mesmo assim:  maestro adapt --ia claude")
+            return 1
+    else:
+        _titulo("Escolha para qual IA escrever")
+        achados = adaptadores.detectados(casa, projeto)
+        for a in adaptadores.TODOS:
+            marca = "encontrada" if a in achados else _cor("nao vi por aqui", _CINZA)
+            print(f"  {a.nome:<10} {a.arquivo:<28} {marca}")
+        print("\n  maestro adapt --todas          escreve para as encontradas")
+        print("  maestro adapt --ia claude      escreve so para uma")
+        return 0
+
+    _titulo("Escrevendo")
+    for a in alvos:
+        destino, acao = a.escrever(reg, mapa, casa, projeto)
+        print(f"  {a.nome:<10} {acao:<10} {destino}")
+    print("\n" + _cor("So o trecho entre os marcadores MAESTRO-OPEN foi tocado. "
+                      "O que voce escreveu continua onde estava.", _CINZA))
     return 0
 
 
@@ -119,6 +166,13 @@ def montar():
     c = sub.add_parser("censo", help="le o que voce tem e grava o registro")
     c.add_argument("--detalhe", action="store_true", help="mostra tudo que foi achado")
     c.set_defaults(func=cmd_censo)
+
+    a = sub.add_parser("adapt", help="escreve o que sua IA precisa saber")
+    a.add_argument("--ia", nargs="+", metavar="NOME",
+                   help="claude, codex, cursor ou gemini")
+    a.add_argument("--todas", action="store_true",
+                   help="escreve para todas as IAs encontradas na maquina")
+    a.set_defaults(func=cmd_adapt)
 
     r = sub.add_parser("rotas", help="semeia e mostra o mapa pedido -> skill")
     r.add_argument("--limite", type=int, default=20)
