@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Varre o repositorio atras de segredo e de dado pessoal. Sai 1 se achar.
 
 Roda no CI a cada PR. O repositorio e publico: chave, token ou caminho com

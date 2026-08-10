@@ -33,6 +33,10 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py39"
+# O ruff pula pasta oculta por padrao. Sem esta linha, o .github/ so era
+# conferido no CI — e o erro aparecia depois do push, nunca antes.
+force-exclude = false
+extend-include = [".github/*.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
