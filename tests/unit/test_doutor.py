@@ -28,13 +28,23 @@ def ambiente(tmp_path, monkeypatch):
 
 
 class TestNaoVazar:
+    """Afirmar so o que importa: o dado NAO aparece.
+
+    A primeira versao destes testes tambem exigia que o marcador `<usuario>`
+    ou `<casa>` aparecesse na saida. O CI do Linux reprovou, e com razao: la os
+    caminhos temporarios ficam em `/tmp/...`, sem nome de usuario nenhum, entao
+    nao ha o que redigir — e a ausencia do marcador virava falha sem defeito.
+
+    Exigir a marca de que a redacao aconteceu e' testar o mecanismo. O contrato
+    e' o resultado: o dado nao sai.
+    """
+
     def test_saida_nao_traz_o_caminho_da_casa(self, ambiente, monkeypatch):
         casa, projeto = ambiente
         monkeypatch.setenv("USER", "ana")
         monkeypatch.setenv("USERNAME", "ana")
         saida = doutor.diagnosticar(casa="/home/ana", projeto=projeto)
         assert "/home/ana" not in saida
-        assert CASA in saida or "ana" not in saida
 
     def test_saida_nao_traz_o_login(self, ambiente, monkeypatch):
         casa, projeto = ambiente
@@ -42,7 +52,20 @@ class TestNaoVazar:
         monkeypatch.setenv("USERNAME", "carlos")
         saida = doutor.diagnosticar(casa="/home/carlos", projeto=projeto)
         assert "carlos" not in saida
-        assert USUARIO in saida or CASA in saida
+
+    def test_quando_HA_o_que_redigir_o_marcador_aparece(self, ambiente, monkeypatch):
+        """O outro lado: se o caminho da casa esta na saida, ele vira <casa>.
+
+        Sem este, os dois testes acima passariam com uma funcao que apagasse a
+        saida inteira.
+        """
+        _, projeto = ambiente
+        monkeypatch.setenv("USER", "ana")
+        monkeypatch.setenv("USERNAME", "ana")
+        monkeypatch.setenv("MAESTRO_OPEN_HOME", "/home/ana/.maestro-open")
+        saida = doutor.diagnosticar(casa="/home/ana", projeto=projeto)
+        assert CASA in saida, "o caminho da casa aparecia e nao foi redigido"
+        assert USUARIO in saida or "ana" not in saida
 
 
 class TestProximoPasso:
