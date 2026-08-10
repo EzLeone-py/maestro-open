@@ -123,18 +123,45 @@ class TestFronteiras:
 class TestDependenciaZero:
     """A regra que define o projeto: so biblioteca padrao."""
 
+    # Biblioteca padrao do Python. Quando faltar um nome legitimo aqui, o teste
+    # acusa um modulo da casa de ser dependencia de terceiro — foi o que
+    # aconteceu com `platform` no dia em que o doutor nasceu. Acrescente, mas so
+    # depois de confirmar que o modulo vem com o Python.
     PADRAO = {
-        "argparse", "ast", "json", "os", "re", "ssl", "sys", "time", "typing",
-        "unicodedata", "urllib", "pathlib", "datetime", "shutil", "zipfile",
-        "struct", "hashlib", "io", "collections", "itertools", "functools",
-        "textwrap", "subprocess", "tempfile", "glob", "math", "string",
+        "argparse", "ast", "json", "os", "platform", "re", "ssl", "sys", "time",
+        "typing", "unicodedata", "urllib", "pathlib", "datetime", "shutil",
+        "zipfile", "struct", "hashlib", "io", "collections", "itertools",
+        "functools", "textwrap", "subprocess", "tempfile", "glob", "math",
+        "string", "socket", "logging", "warnings",
     }
 
+    def _proprios(self):
+        """O que e do projeto, descoberto no disco em vez de escrito a mao.
+
+        A primeira versao tinha essa lista fixa e reprovou o `doutor.py` no dia
+        em que ele nasceu — um modulo legitimo acusado de ser dependencia de
+        terceiro. Lista escrita a mao envelhece; a arvore de arquivos, nao.
+        """
+        nomes = {"maestro_open"}
+        for arq in FONTE.rglob("*.py"):
+            nomes.add(arq.stem)                       # censo, rotas, doutor…
+            if arq.parent != FONTE:
+                nomes.add(arq.parent.name)            # adaptadores
+        # o que os pacotes reexportam com `from . import X` / `from .base import Y`
+        for arq in FONTE.rglob("__init__.py"):
+            arvore = ast.parse(arq.read_text(encoding="utf-8"))
+            for no in ast.walk(arvore):
+                if isinstance(no, ast.ImportFrom) and no.level:
+                    nomes.update(a.name for a in no.names)
+                elif isinstance(no, ast.Assign) and isinstance(no.value, (ast.List, ast.Tuple)):
+                    for alvo in no.targets:
+                        if isinstance(alvo, ast.Name) and alvo.id == "__all__":
+                            nomes.update(e.value for e in no.value.elts
+                                         if isinstance(e, ast.Constant))
+        return nomes
+
     def test_nenhum_import_de_terceiro(self):
-        proprios = {"maestro_open", "censo", "registro", "rotas", "redigir",
-                    "adaptadores", "base", "claude", "codex", "cursor", "gemini",
-                    "cli", "Adaptador", "Claude", "Codex", "Cursor", "Gemini",
-                    "TODOS", "por_nome", "detectados"}
+        proprios = self._proprios()
         for arq in FONTE.rglob("*.py"):
             fora = importados(arq) - self.PADRAO - proprios
             assert not fora, (

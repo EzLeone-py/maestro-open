@@ -2,6 +2,7 @@
 
     maestro censo      le o que voce tem e grava o registro
     maestro adapt      escreve o que a sua IA precisa saber
+    maestro doutor     diagnostico do ambiente (ja sai redigido)
     maestro rotas      semeia e mostra o mapa pedido -> skill
     maestro rotar      testa um pedido contra o mapa
     maestro redigir    tira dado pessoal de um texto ou do registro
@@ -15,7 +16,7 @@ import json
 import os
 import sys
 
-from . import adaptadores, censo, registro, rotas
+from . import adaptadores, censo, doutor, registro, rotas
 from . import redigir as _redigir
 
 VERSAO = "0.1.0"
@@ -101,6 +102,11 @@ def cmd_adapt(args):
     return 0
 
 
+def cmd_doutor(args):
+    print(doutor.diagnosticar())
+    return 0
+
+
 def cmd_rotas(args):
     reg = registro.ler()
     if reg is None:
@@ -173,6 +179,9 @@ def montar():
     a.add_argument("--todas", action="store_true",
                    help="escreve para todas as IAs encontradas na maquina")
     a.set_defaults(func=cmd_adapt)
+
+    dr = sub.add_parser("doutor", help="diagnostico do ambiente, pronto para colar numa issue")
+    dr.set_defaults(func=cmd_doutor)
 
     r = sub.add_parser("rotas", help="semeia e mostra o mapa pedido -> skill")
     r.add_argument("--limite", type=int, default=20)
