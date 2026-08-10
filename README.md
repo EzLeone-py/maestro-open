@@ -11,6 +11,8 @@
 [![Dependências: zero](https://img.shields.io/badge/Depend%C3%AAncias-zero-5319E7.svg)](#por-que-dependência-zero)
 [![Status: em construção](https://img.shields.io/badge/Status-em%20constru%C3%A7%C3%A3o-FBCA04.svg)](#estado-do-projeto)
 
+**Português** · [English](README.en.md) · [Español](README.es.md)
+
 [O que é](#o-que-é) · [Como funciona](#como-funciona) · [Instalar](#instalar) · [O que ele não faz](#o-que-ele-não-faz) · [Contribuir](CONTRIBUTING.md)
 
 </div>
