@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Falha de segurança
+    url: https://github.com/EzLeone-py/maestro-open/security/advisories/new
+    about: Não abra issue pública. Reporte em privado por aqui.
+  - name: Como contribuir
+    url: https://github.com/EzLeone-py/maestro-open/blob/main/CONTRIBUTING.md
+    about: A ordem do trabalho e as regras que reprovam um PR.
+  - name: Contribuindo com um agente de IA
+    url: https://github.com/EzLeone-py/maestro-open/blob/main/AGENTS.md
+    about: Aponte seu agente para este arquivo antes de começar.

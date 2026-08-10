@@ -1,0 +1,42 @@
+Maestro Open
+Copyright (c) 2026 Samuel Procópio
+
+Este produto é distribuído sob a licença MIT (ver LICENSE).
+
+-------------------------------------------------------------------------------
+ORIGEM
+-------------------------------------------------------------------------------
+
+O Maestro Open é a versão aberta e reescrita de um sistema interno de orquestração
+de agentes de IA. O código deste repositório é original; nenhuma parte do sistema
+interno, dos dados nele ou de material de cliente foi incluída.
+
+-------------------------------------------------------------------------------
+MATERIAL DE TERCEIROS
+-------------------------------------------------------------------------------
+
+Nenhum até o momento.
+
+O projeto usa apenas a biblioteca padrão do Python em tempo de execução. Se um dia
+algo de terceiro entrar, será listado aqui com autor, licença e link, e a licença
+precisa ser compatível com a MIT.
+
+Ferramentas usadas apenas no desenvolvimento (não distribuídas com o produto, não
+embutidas em nada, cada uma sob a própria licença): ruff, pytest, coverage, mutmut.
+
+-------------------------------------------------------------------------------
+NOMES DE TERCEIROS
+-------------------------------------------------------------------------------
+
+Claude e Claude Code são marcas da Anthropic. Codex e ChatGPT são marcas da OpenAI.
+Gemini e Antigravity são marcas do Google. Cursor é marca da Anysphere.
+
+Os nomes aparecem aqui apenas para identificar com quais ferramentas o Maestro Open
+sabe conversar. Este projeto não é afiliado, patrocinado nem endossado por nenhuma
+dessas empresas.
+
+-------------------------------------------------------------------------------
+CRÉDITOS
+-------------------------------------------------------------------------------
+
+Contribuições aparecem aqui conforme forem aceitas.
