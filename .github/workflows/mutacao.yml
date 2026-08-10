@@ -1,0 +1,52 @@
+name: Mutação
+
+# Teste de mutação é caro: ele muda o código de propósito e roda a suíte inteira a
+# cada mudança, para provar que o teste FALHA quando o código quebra. Rodar isso em
+# todo PR faria a revisão esperar por minutos sem ganho — então roda quando alguém
+# pede, e uma vez por semana para não apodrecer.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"   # segunda, 06:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  mutacao:
+    # ubuntu de propósito: o mutmut NÃO roda nativamente no Windows — ele mesmo
+    # manda usar WSL (boxed/mutmut#397). O lugar dele é aqui, não na máquina de
+    # quem desenvolve.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - run: python -m pip install --quiet pytest mutmut
+
+      # Só os dois módulos que mais importam: o que lê dado da pessoa e o que
+      # apaga dado sensível. Mutar o CLI inteiro custaria muito e provaria pouco.
+      - name: Mutar redigir e rotas
+        run: python -m mutmut run --max-children 4
+        continue-on-error: true
+
+      - name: Placar
+        run: |
+          python -m mutmut results || true
+          echo "---"
+          python - <<'PY'
+          import subprocess, re, sys
+          s = subprocess.run(["python","-m","mutmut","results"],
+                             capture_output=True, text=True).stdout
+          mortos = len(re.findall(r"killed", s, re.I))
+          vivos  = len(re.findall(r"survived", s, re.I))
+          total  = mortos + vivos
+          if total:
+              print(f"placar: {mortos}/{total} mutantes mortos ({mortos/total:.0%})")
+              if mortos/total < 0.80:
+                  print("::warning::abaixo de 80% — ha teste que nao reprova quando o codigo quebra")
+          else:
+              print("nenhum mutante gerado — conferir a configuracao")
+          PY
