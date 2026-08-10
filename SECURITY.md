@@ -1,5 +1,7 @@
 # Segurança
 
+**Português** · [English](SECURITY.en.md) · [Español](SECURITY.es.md)
+
 ## Como reportar uma falha
 
 **Não abra issue pública.**
