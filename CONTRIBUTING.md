@@ -1,5 +1,7 @@
 # Como contribuir
 
+**Português** · [English](CONTRIBUTING.en.md) · [Español](CONTRIBUTING.es.md)
+
 Obrigado por chegar até aqui. Este guia é curto de propósito.
 
 ## A ordem, e por que ela existe
