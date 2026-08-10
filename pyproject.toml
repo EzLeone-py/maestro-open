@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maestro-open"
+version = "0.1.0"
+description = "Le o que voce ja tem de IA e se molda a isso."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+keywords = ["ai", "agents", "claude", "codex", "cursor", "orchestration"]
+
+# SEM dependencies. E a regra do projeto, nao um esquecimento:
+# todo pacote de terceiro e mais um motivo de a instalacao falhar
+# na maquina de alguem. Ver README, secao "Por que dependencia zero".
+dependencies = []
+
+[project.urls]
+Repositorio = "https://github.com/EzLeone-py/maestro-open"
+Issues = "https://github.com/EzLeone-py/maestro-open/issues"
+
+[project.scripts]
+maestro = "maestro_open.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
+
+[tool.coverage.run]
+source = ["src/maestro_open"]
