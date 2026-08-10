@@ -1,0 +1,24 @@
+name: Segurança
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # O repositorio e publico. Chave, token ou caminho pessoal no diff tem que
+  # BARRAR o PR, nao virar assunto de revisao humana — revisao humana cansa,
+  # e basta escapar uma vez.
+  segredo:
+    name: varredura de segredo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Procurar segredo e dado pessoal
+        run: python .github/varrer_segredo.py
