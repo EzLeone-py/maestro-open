@@ -1,0 +1,66 @@
+name: Erro
+description: Alguma coisa não funcionou como devia
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de tudo: se for **falha de segurança**, não abra aqui.
+        Use a [aba Security](https://github.com/EzLeone-py/maestro-open/security/advisories/new).
+
+  - type: textarea
+    id: o-que-aconteceu
+    attributes:
+      label: O que aconteceu
+      description: O que você esperava e o que aconteceu no lugar.
+    validations:
+      required: true
+
+  - type: textarea
+    id: como-repetir
+    attributes:
+      label: Como repetir
+      description: Os comandos que você rodou, na ordem.
+      placeholder: |
+        1. maestro censo
+        2. maestro adapt --claude
+        3. o erro apareceu aqui
+    validations:
+      required: true
+
+  - type: textarea
+    id: saida
+    attributes:
+      label: A saída
+      description: |
+        Cole o erro inteiro. **Passe antes pelo `maestro redigir`** — a saída pode conter
+        caminho com o seu nome de usuário e nome de projeto.
+      render: shell
+    validations:
+      required: false
+
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Versão do Python
+      placeholder: "saída de: python --version"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: Procurei e não achei issue aberta sobre isso
+          required: true
+        - label: A saída que colei não tem dado pessoal, chave nem nome de cliente
+          required: true

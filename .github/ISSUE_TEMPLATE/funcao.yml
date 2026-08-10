@@ -1,0 +1,48 @@
+name: Função nova ou melhoria
+description: Uma ideia do que o projeto poderia fazer, ou fazer melhor
+labels: []
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema isso resolve
+      description: |
+        Comece pelo problema, não pela solução. O que hoje é chato, lento ou impossível?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposta
+    attributes:
+      label: O que você propõe
+    validations:
+      required: true
+
+  - type: textarea
+    id: pronto-quando
+    attributes:
+      label: Pronto quando
+      description: |
+        Como saberemos que ficou pronto? Escreva o critério de forma que dê para conferir.
+      placeholder: "Pronto quando: rodar `maestro X` numa máquina limpa e ver Y."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: regras
+    attributes:
+      label: As regras do projeto
+      description: |
+        Não são detalhe: são o que faz o projeto instalar na máquina dos outros.
+      options:
+        - label: Dá para fazer **sem nenhuma dependência nova** (só biblioteca padrão do Python)
+          required: false
+        - label: Não exige mandar nada pela rede
+          required: false
+        - label: Não expõe dado local de quem usa
+
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: O que você já considerou e descartou
+      description: Opcional, mas ajuda muito.
